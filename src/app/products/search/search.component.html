@@ -1,0 +1,59 @@
+<form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" class="form-control" [(ngModel)]=text [ngModelOptions]="{standalone: true}"
+            aria-describedby="Project name">
+    </div>
+
+    <!-- Category en SELECT -->
+    <div class="form-group">
+        <label for="category">Category</label>
+        <select class="form-control" [(ngModel)]=category [ngModelOptions]="{standalone : true}">
+            <option value="">-- Select a Category --</option>
+            <option value="ELECTRONICS">Electronics</option>
+            <option value="FASHION">Fashion</option>
+            <option value="HOME_APPLIANCES">Home Appliances</option>
+            <option value="BOOKS">Books</option>
+            <option value="TOYS">Toys</option>
+            <option value="GROCERIES">Groceries</option>
+        </select>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Submit</button>
+
+</form>
+<br><br>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Product name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Description</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let product of products">
+            <th scope="row">{{product.id}}</th>
+            <td>{{product.name}}</td>
+            <td>{{product.category}}</td>
+            <td>{{product.price}}</td>
+            <td>{{product.quantity}}</td>
+            <td>{{product.description}}</td>
+            <td>
+                <button type="button" class="btn btn-danger my-2" (click)="delete(product.id!)">Delete</button>
+
+                <button type="button" class="btn btn-warning" (click)="update(product.id!)">Edit</button>
+            </td>
+
+        </tr>
+        <tr *ngIf="products.length===0">
+            <td colspan="6" class="text-center text-muted">Aucun produit trouvé</td>
+        </tr>
+
+    </tbody>
+</table>

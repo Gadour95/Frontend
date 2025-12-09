@@ -5,26 +5,37 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
-import { AddProjectComponent } from './projects/add-project/add-project.component';
-import { ListProjectComponent } from './projects/list-project/list-project.component';
-import { SearchProjectComponent } from './projects/search-project/search-project.component';
-import { SearchComponent } from './projects/search/search.component';
+import { AddProductComponent } from './products/add-product/add-product.component';
+import { ListProductComponent } from './products/list-product/list-product.component';
+import { SearchComponent } from './products/search/search.component';
+import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { UpdateProductComponent } from './products/update-product/update-product.component';
+import { CommentProductComponent } from './comments/comment-product/comment-product.component';
+import { SubscribeComponent } from './auth/subscribe/subscribe.component';
+import { LoginComponent } from './auth/login/login.component';
+import { authInterceptorProvider } from './services/authinterceptor.service';
 
 @NgModule({
   declarations: [
     AppComponent,
     NavbarComponent,
     FooterComponent,
-    AddProjectComponent,
-    ListProjectComponent,
-    SearchProjectComponent,
-    SearchComponent
+    AddProductComponent,
+    ListProductComponent,
+    SearchComponent,
+    UpdateProductComponent,
+    CommentProductComponent,
+    SubscribeComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule,
+    HttpClientModule
   ],
-  providers: [],
+  providers: [authInterceptorProvider],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

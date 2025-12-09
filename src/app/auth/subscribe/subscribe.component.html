@@ -1,0 +1,32 @@
+<form (ngSubmit)="subscribe()">
+    <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" class="form-control" [(ngModel)]=s.username [ngModelOptions]="{standalone: true}">
+    </div>
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" class="form-control" [(ngModel)]=s.email [ngModelOptions]="{standalone: true}">
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" class="form-control" [(ngModel)]=s.password [ngModelOptions]="{standalone: true}">
+    </div>
+
+
+
+
+    <div class="form-group">
+        <label for="role">Role</label>
+        <select class="form-control" [(ngModel)]=s.role [ngModelOptions]="{standalone : true}">
+            <option value="">-- Select a Role --</option>
+            <option [ngValue]="['ROLE_USER']">USER</option>
+            <option [ngValue]="['ROLE_ADMIN']">ADMIN</option>
+            <option [ngValue]="['ROLE_MANAGER']">Manager</option>
+            <option [ngValue]="['ROLE_SECRETAIRE']">Secretaire</option>
+        </select>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Submit</button>
+
+</form>
+<br><br>

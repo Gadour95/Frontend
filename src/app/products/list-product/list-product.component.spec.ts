@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListProjectComponent } from './list-project.component';
+import { ListProductComponent } from './list-product.component';
 
 describe('ListProjectComponent', () => {
-  let component: ListProjectComponent;
-  let fixture: ComponentFixture<ListProjectComponent>;
+  let component: ListProductComponent;
+  let fixture: ComponentFixture<ListProductComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ListProjectComponent]
+      declarations: [ListProductComponent]
     });
-    fixture = TestBed.createComponent(ListProjectComponent);
+    fixture = TestBed.createComponent(ListProductComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

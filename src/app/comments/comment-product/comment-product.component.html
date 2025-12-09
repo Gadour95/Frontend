@@ -1,0 +1,11 @@
+<form (ngSubmit)="saveComment()">
+
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea class="form-control" [(ngModel)]=comment.content [ngModelOptions]="{standalone: true}" rows="4"
+            placeholder="Enter your comment"></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit</button>
+
+</form>
+<br><br>

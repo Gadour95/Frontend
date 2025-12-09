@@ -1,0 +1,15 @@
+<form (ngSubmit)="login()">
+    <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" class="form-control" [(ngModel)]=l.username [ngModelOptions]="{standalone: true}">
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" class="form-control" [(ngModel)]=l.password [ngModelOptions]="{standalone: true}">
+    </div>
+
+    <button class="btn btn-primary" type="submit">Submit</button>
+
+</form>
+<br><br>
